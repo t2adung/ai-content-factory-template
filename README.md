@@ -6,12 +6,21 @@ AI generation, media, and automation tools.
 ## Start a project
 
 Clone or fork this repository. In Codex Cloud select the project repository and
-start a review branch. With Codex CLI, run `codex` from the checkout. Set the
-project objective in IDEA.md, pick a [delivery profile](profiles/), and ask
-Codex to implement it following AGENTS.md and PLANS.md. The 16 repository skills
-cover planning, implementation, evaluation and delivery. Keep durable work
-checkpoints in PLANS.md and use the [templates](docs/templates/) to record
-contracts and acceptance evidence.
+start a review branch. With Codex CLI, run `codex` from the checkout.
+
+1. Write a few sentences in [RAW_IDEA.md](RAW_IDEA.md) or paste them into chat
+   and ask Codex to run Idea Builder. Vietnamese and English both work.
+2. Use INTERACTIVE for essential questions (the default), QUICK to move ahead
+   with reasonable assumptions, or RESEARCH to compare options and costs.
+3. Review the proposed IDEA.md and its Vietnamese summary. Explicitly approve
+   the presented revision or ask for changes.
+4. After approval, Codex sets up the project plan in PLANS.md and hands it to
+   the factory orchestrator. On a new session, ask Codex to resume from
+   IDEA_REVIEW.md or PLANS.md.
+
+For example, write “Tôi muốn biến ghi chú bài học thành thẻ hỏi đáp có dẫn
+nguồn để học sinh ôn tập.” See [Idea Discovery](docs/workflows/idea-discovery.md)
+and [three draft specifications](docs/examples/idea-builder/).
 
 ## Run the examples
 
@@ -61,7 +70,9 @@ state and delete it according to the project's retention policy.
 
 Run `scripts/verify.sh` after installing document and video dependencies.
 Set `PYTHON` for a virtual environment interpreter and `CHROME_BIN` for a
-local Chromium installation. GitHub Actions runs the same checks.
+local Chromium installation. GitHub Actions runs the same checks, including
+structural checks for Idea Discovery and its examples. To run only those
+checks, use `python -m unittest discover -s tests -p test_idea_discovery.py -v`.
 See [verification evidence](docs/verification.md) and
 [fixture provenance](examples/ASSETS.md). Live model evaluation, speech
 intelligibility, and external publishing require project-specific adapters,
