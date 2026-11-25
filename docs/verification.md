@@ -17,3 +17,17 @@ translation quality, voice intelligibility, production-scale recovery and
 live publishing require project-specific adapters and evaluation. Checkpoint
 recovery and caching apply to the structured PDF and social batches. Media
 uses temporary files and validates before writing final outputs.
+
+## Idea Builder
+
+The full `scripts/verify.sh` suite passed locally using Python 3.12.14,
+Node.js v24.22.3, Chromium 156 and FFmpeg 7.1.5. It ran 10 Python tests
+(six reference pipeline tests and four Idea Builder tests), rendered and
+decoded both video fixtures, and rejected the out-of-bounds video input.
+
+The four structural checks cover the intake and review templates, discovery
+modes and approval gate text, local links, and three filled specifications
+with an acceptance check for each MVP requirement. They run in the existing
+GitHub Actions quality job and require no provider calls. The examples are
+synthetic drafts. Live conversational behavior and real user approval are
+outside the automated checks.
